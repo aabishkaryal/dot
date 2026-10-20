@@ -109,19 +109,26 @@ activate() {
   if [[ -f .nvmrc ]]; then
     node_version=$(cat .nvmrc | tr -d '\n\r')
     echo "Found .nvmrc: $node_version"
-    nvm use "$node_version"
   # Check .node_version file
   elif [[ -f .node_version ]]; then
     node_version=$(cat .node_version | tr -d '\n\r')
     echo "Found .node_version: $node_version"
-    nvm use "$node_version"
   # Check package.json for engines.node
   elif [[ -f package.json ]] && command -v jq &> /dev/null; then
     node_version=$(jq -r '.engines.node // empty' package.json 2>/dev/null)
-    if [[ -n "$node_version" ]]; then
-      echo "Found node version in package.json: $node_version"
-      nvm use "$node_version"
-    fi
+    [[ -n "$node_version" ]] && echo "Found node version in package.json: $node_version"
+  fi
+
+  if [[ -n "$node_version" ]]; then
+    # nvm resolves a bare prefix ("10.18") but not semver ranges/wildcards
+    # ("10.18.x", "^10.18", ">=10"), which is what package.json engines fields
+    # usually contain. Strip range operators and a trailing .x/.* wildcard.
+    local nvm_version="${node_version%% *}"
+    nvm_version="${nvm_version#[v^~>=]}"
+    nvm_version="${nvm_version#=}"
+    nvm_version="${nvm_version%.x}"
+    nvm_version="${nvm_version%.\*}"
+    nvm use "$nvm_version"
   fi
 
   # Check for Python virtual environment
