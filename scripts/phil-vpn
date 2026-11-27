@@ -68,7 +68,6 @@ cmd_up() {
   fi
   protect
   restore_magicdns
-  echo "Tailscale 100.x / MagicDNS kept off the phil tunnel."
 }
 
 cmd_down() {
