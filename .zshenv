@@ -39,6 +39,12 @@ export ZVM_INSTALL="$HOME/.zvm/self"
 export PATH="$HOME/.zvm/bin:$ZVM_INSTALL:$PATH"
 
 
+# grok (bin + completions; oh-my-zsh runs compinit later)
+if [[ -d "$HOME/.grok/bin" ]]; then
+  export PATH="$HOME/.grok/bin:$PATH"
+  fpath=("$HOME/.grok/completions/zsh" $fpath)
+fi
+
 # Cargo
 export CARGO_NET_GIT_FETCH_WITH_CLI=true
 
