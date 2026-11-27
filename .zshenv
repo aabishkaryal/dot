@@ -1,3 +1,6 @@
+# Startup timer: start the clock for interactive shells (stored as ZSH_INIT_MS at the end of .zshrc)
+[[ -o interactive ]] && { zmodload zsh/datetime; typeset -gF _zsh_init_start=$EPOCHREALTIME }
+
 # Platform detection
 case "$(uname -s)" in
   Darwin) export PLATFORM="mac" ;;

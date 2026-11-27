@@ -73,3 +73,9 @@ export NVM_DIR="$HOME/.nvm"
 
 # Local overrides (not tracked in git)
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+
+# Startup timer: store how long init took, in ms (`echo $ZSH_INIT_MS`).
+if (( ${+_zsh_init_start} )); then
+  ZSH_INIT_MS=${$(( (EPOCHREALTIME - _zsh_init_start) * 1000 ))%.*}
+  unset _zsh_init_start
+fi
