@@ -1,6 +1,10 @@
 # Startup timer: start the clock for interactive shells (stored as ZSH_INIT_MS at the end of .zshrc)
 [[ -o interactive ]] && { zmodload zsh/datetime; typeset -gF _zsh_init_start=$EPOCHREALTIME }
 
+# Keep path/fpath free of duplicates. Without this, `exec zsh` re-prepends the
+# same dirs; a changed fpath invalidates oh-my-zsh's compdump and forces a rebuild.
+typeset -gU path fpath
+
 # Platform detection
 case "$(uname -s)" in
   Darwin) export PLATFORM="mac" ;;
