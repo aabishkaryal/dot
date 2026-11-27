@@ -75,3 +75,5 @@ vscode "tomoki1207.pdf"                         # PDF viewer
 vscode "vscode-icons-team.vscode-icons"         # File icons
 vscode "wayou.vscode-todo-highlight"            # TODO highlighting
 vscode "zhuangtongfa.material-theme"            # Material theme
+# Fast and simple Node.js version manager
+brew "fnm"

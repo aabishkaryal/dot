@@ -14,7 +14,6 @@ export GIT_EDITOR=nvim
 
 # Node
 export NODE_OPTIONS="--max-old-space-size=4096"
-export NVM_DIR="$HOME/.nvm"
 
 # Dotfiles directory
 export DOT="$HOME/repos/dot"
@@ -60,6 +59,3 @@ export ZSH_TMUX_AUTONAME_SESSION=true
 
 # Cargo
 [[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
-
-# bun completions
-[ -s "$HOME/.bun/_bun" ] && source "/Users/aabishkararyal/.bun/_bun"

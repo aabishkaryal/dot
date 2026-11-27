@@ -99,20 +99,6 @@ function rmds() {
   find "${@:-.}" -type f -name .DS_Store -delete
 }
 
-export NVM_CONFIG_DIR=""
-function cd() {
-	builtin cd "$@" &&
-  if [ -f $PWD/.nvmrc ]; then
-    export NVM_CONFIG_DIR=$PWD
-    nvm use
-  elif [ "$NVM_CONFIG_DIR" ]; then
-    if [[ $PWD != *"$NVM_CONFIG_DIR"* ]]; then
-      export NVM_CONFIG_DIR=""
-      nvm use default
-    fi
-  fi
-}
-
 # Create and cd into directory
 function mkcd() {
   mkdir -p "$1" && cd "$1"

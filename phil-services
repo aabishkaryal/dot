@@ -102,7 +102,7 @@ phil-services() {
 
 # Activate project environments (node version + python venv)
 activate() {
-  # Check for Node version and activate with nvm
+  # Check for Node version and activate with fnm
   local node_version=""
 
   # Check .nvmrc file
@@ -120,7 +120,7 @@ activate() {
   fi
 
   if [[ -n "$node_version" ]]; then
-    # nvm resolves a bare prefix ("10.18") but not semver ranges/wildcards
+    # fnm resolves a bare prefix ("10.18") but not semver ranges/wildcards
     # ("10.18.x", "^10.18", ">=10"), which is what package.json engines fields
     # usually contain. Strip range operators and a trailing .x/.* wildcard.
     local nvm_version="${node_version%% *}"
@@ -128,7 +128,7 @@ activate() {
     nvm_version="${nvm_version#=}"
     nvm_version="${nvm_version%.x}"
     nvm_version="${nvm_version%.\*}"
-    nvm use "$nvm_version"
+    fnm use "$nvm_version"
   fi
 
   # Check for Python virtual environment
@@ -146,10 +146,10 @@ deactivate() {
     command deactivate 2>/dev/null
   fi
 
-  # Switch to default nvm node version
-  if command -v nvm &> /dev/null; then
+  # Switch to default fnm node version
+  if command -v fnm &> /dev/null; then
     echo "Switching to default Node version"
-    nvm use default
+    fnm use default
   fi
 }
 

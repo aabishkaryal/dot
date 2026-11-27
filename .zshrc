@@ -61,15 +61,14 @@ export FZF_DEFAULT_OPTS='--height 40% --layout=reverse --border'
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
-# NVM (loaded last to take PATH priority over Homebrew's node)
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+# Completions that call compinit themselves if it hasn't run yet, so they must
+# come after oh-my-zsh
+[ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
+[[ -n "$HOMEBREW_PREFIX" ]] && source "$HOMEBREW_PREFIX/share/google-cloud-sdk/completion.zsh.inc" 2>/dev/null
 
-# nvm's PATH handling preserves existing ordering when a stale nvm entry is
-# already present (e.g. inherited via `exec zsh` or a new tmux session), so
-# it can end up behind Homebrew's prepended bin dir. Force it back to front.
-[[ -n "$NVM_BIN" ]] && path=("$NVM_BIN" ${path:#$NVM_BIN})
+# fnm (loaded last so its node takes PATH priority over Homebrew's node).
+# --use-on-cd switches versions from .nvmrc/.node-version on cd.
+(( ${+commands[fnm]} )) && eval "$(fnm env --use-on-cd --version-file-strategy=recursive --shell zsh)"
 
 # Local overrides (not tracked in git)
 [[ -f "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"

@@ -111,26 +111,26 @@ fi
         echo "✅ Powerlevel10k already installed"
     fi
 
-# Install NVM and Node.js
-export NVM_DIR="$HOME/.nvm"
-if [ ! -d "$NVM_DIR" ]; then
-    if prompt_install "📦 Install NVM + Node.js 20 & 22?"; then
-        curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash || { echo "❌ Failed to install NVM"; exit 1; }
-        [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-        if command -v nvm >/dev/null 2>&1; then
-            nvm install 20 || { echo "❌ Failed to install Node.js 20"; exit 1; }
-            nvm install 22 || { echo "❌ Failed to install Node.js 22"; exit 1; }
-            echo "✅ NVM and Node.js installed"
+# Install fnm and Node.js
+if ! command -v fnm >/dev/null 2>&1; then
+    if prompt_install "📦 Install fnm + Node.js 20 & 22?"; then
+        if [ "$PLATFORM" = "mac" ]; then
+            brew install fnm || { echo "❌ Failed to install fnm"; exit 1; }
         else
-            echo "❌ NVM installation failed"; exit 1
+            curl -fsSL https://fnm.vercel.app/install | bash -s -- --skip-shell || { echo "❌ Failed to install fnm"; exit 1; }
+            export PATH="$HOME/.local/share/fnm:$PATH"
         fi
+        eval "$(fnm env --shell bash)"
+        fnm install 20 || { echo "❌ Failed to install Node.js 20"; exit 1; }
+        fnm install 22 || { echo "❌ Failed to install Node.js 22"; exit 1; }
+        fnm default 22
+        echo "✅ fnm and Node.js installed"
     else
-        echo "⏭️  Skipped NVM installation"
+        echo "⏭️  Skipped fnm installation"
     fi
 else
-    echo "✅ NVM already installed"
-    [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-    [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
+    echo "✅ fnm already installed"
+    eval "$(fnm env --shell bash)"
 fi
 
 # Install SDKMAN and Java
