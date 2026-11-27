@@ -8,10 +8,17 @@ export ARCHFLAGS="-arch x86_64"
 alias x86="arch -x86_64"
 alias disablesleep="sudo pmset -a disablesleep"
 alias rm="trash"
-alias perf="sudo asitop"
+alias perf="sudo asitop --max_count 30"
 alias sed="gsed"
 alias nq="networkquality"
 alias bnpm="/opt/homebrew/bin/npm"
+alias phil-up="sudo wg-quick up phil"
+alias phil-down="sudo wg-quick down phil"
+
+# keg-only: psql from brew libpq. pg/mongo wrap ~/repos/dot/scripts/phil-db
+export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
+pg() { phil-db pg "$@"; }
+mongo() { phil-db mongo "$@"; }
 
 # gcloud (via Homebrew)
 source "$HOMEBREW_PREFIX/share/google-cloud-sdk/path.zsh.inc" 2>/dev/null
