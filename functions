@@ -99,6 +99,17 @@ function rmds() {
   find "${@:-.}" -type f -name .DS_Store -delete
 }
 
+# Secrets in the macOS login Keychain, so they aren't exported into every
+# shell (and every agent launched from it).
+#   secret-set NAME   prompts for the value and stores it
+#   secret NAME       prints it, e.g.  FOO_KEY="$(secret foo-key)" some-cmd
+function secret() {
+  security find-generic-password -a "$USER" -s "$1" -w
+}
+function secret-set() {
+  security add-generic-password -U -a "$USER" -s "$1" -w
+}
+
 # Create and cd into directory
 function mkcd() {
   mkdir -p "$1" && cd "$1"
