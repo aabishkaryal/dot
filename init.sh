@@ -224,22 +224,6 @@ fi
 echo "🔑 Configuring Git SSH..."
 git config --global url."ssh://git@github.com/".insteadOf "https://github.com/" || { echo "❌ Failed to set Git SSH URL"; exit 1; }
 
-# Check if Brewfile exists and ask user about installation
-if [ "$PLATFORM" = "mac" ] && [ -f "$DOTFILES_DIR/Brewfile" ]; then
-    echo ""
-    echo "📦 Install development tools and applications?"
-    echo "This will install packages from Brewfile (brew, casks, mas, vscode extensions)"
-    if prompt_install "Install now?"; then
-        echo "📥 Installing packages from Brewfile..."
-        cd "$DOTFILES_DIR" || { echo "❌ Failed to change to dotfiles directory"; exit 1; }
-        brew bundle install || { echo "❌ Failed to install from Brewfile"; exit 1; }
-        echo "✅ Brewfile installation completed"
-    else
-        echo "⏭️  Skipped Brewfile installation"
-        echo "💡 You can install later by running: cd $DOTFILES_DIR && brew bundle install"
-    fi
-fi
-
 echo ""
 echo "🎉 Dotfiles setup completed successfully!"
 echo ""
