@@ -27,7 +27,7 @@
   //     "newWorkspacePlacement" : "afterCurrent"
   //   },
 
-  //   "terminal" : {
+     "terminal" : {
   //     "agentHibernation" : {
   //       "idleSeconds" : 5,
   //       "enabled" : false,
@@ -44,11 +44,11 @@
   //     ],
   //     "showScrollBar" : true,
   //     "textBoxMaxLines" : 10,
-  //     "copyOnSelect" : false,
+       "copyOnSelect" : true,
   //     "autoResumeAgentSessions" : true,
   //     "scrollSpeed" : 1,
   //     "showTextBoxOnNewTerminals" : false
-  //   },
+     },
 
   //   "notifications" : {
   //     "hooks" : [
@@ -133,13 +133,13 @@
   //     "socketPassword" : ""
   //   },
 
-  //   "browser" : {
+     "browser" : {
   //     "customSearchEngineURLTemplate" : "https:\/\/www.google.com\/search?q={query}",
   //     "showSearchSuggestions" : true,
   //     "discardHiddenWebViews" : true,
   //     "hiddenWebViewDiscardDelaySeconds" : 300,
   //     "defaultSearchEngine" : "google",
-  //     "openTerminalLinksInCmuxBrowser" : true,
+       "openTerminalLinksInCmuxBrowser" : false,
   //     "urlsToAlwaysOpenExternally" : [
   // 
   //     ],
@@ -159,7 +159,7 @@
   //     "customSearchEngineName" : "",
   //     "theme" : "system",
   //     "interceptTerminalOpenCommandInCmuxBrowser" : true
-  //   },
+     },
 
   //   "markdown" : {
   //     "fontFamily" : "",
