@@ -1,21 +1,11 @@
 #! /bin/zsh
-function pomo() {
-  if [ -n "$1" ]
-  then
-    timer $1 && terminal-notifier -title 'Pomodoro' \
-      -message 'Pomodoro Timer is up! 😊'\
-      -sound Crystal;
-  else
-    echo "Specify the time for pomo session."
-  fi
-}
 
 function archive() {
-    mv $1 ~/repos/Archives/;
+  mv "$1" ~/repos/Archives/
 }
 
-function hide() {
-    mv $1 "$HOME/Library/Mobile Documents/com~apple~CloudDocs/Photos/.secret/"
+function mkcd() {
+  mkdir -p "$1" && cd "$1"
 }
 
 function configure-git() {
@@ -36,59 +26,6 @@ function configure-git() {
   fi
 }
 
-# Check if main exists and use instead of master
-function git_main_branch() {
-  command git rev-parse --git-dir &>/dev/null || return
-  local ref
-  for ref in refs/{heads,remotes/{origin,upstream}}/{main,trunk,mainline,default,master}; do
-    if command git show-ref -q --verify $ref; then
-      echo ${ref:t}
-      return 0
-    fi
-  done
-
-  # If no main branch was found, fall back to master but return error
-  echo master
-  return 1
-}
-
-# Check for develop and similarly named branches
-function git_develop_branch() {
-  command git rev-parse --git-dir &>/dev/null || return
-  local branch
-  for branch in dev devel develop development; do
-    if command git show-ref -q --verify refs/heads/$branch; then
-      echo $branch
-      return 0
-    fi
-  done
-
-  echo develop
-  return 1
-}
-
-function gbda() {
-  git branch --no-color --merged | command grep -vE "^([+*]|\s*($(git_main_branch)|$(git_develop_branch))\s*$)" | command xargs git branch --delete 2>/dev/null
-}
-
-function gbds() {
-  local default_branch=$(git_main_branch)
-  (( ! $? )) || default_branch=$(git_develop_branch)
-
-  git for-each-ref refs/heads/ "--format=%(refname:short)" | \
-    while read branch; do
-      local merge_base=$(git merge-base $default_branch $branch)
-      if [[ $(git cherry $default_branch $(git commit-tree $(git rev-parse $branch\^{tree}) -p $merge_base -m _)) = -* ]]; then
-        git branch -D $branch
-      fi
-    done
-}
-
-# Remove .DS_Store files recursively in a directory, default .
-function rmds() {
-  find "${@:-.}" -type f -name .DS_Store -delete
-}
-
 # Secrets in the macOS login Keychain, so they aren't exported into every
 # shell (and every agent launched from it).
 #   secret-set NAME   prompts for the value and stores it
@@ -98,47 +35,4 @@ function secret() {
 }
 function secret-set() {
   security add-generic-password -U -a "$USER" -s "$1" -w
-}
-
-# Create and cd into directory
-function mkcd() {
-  mkdir -p "$1" && cd "$1"
-}
-
-# Function to create symlink with backup of existing files
-create_symlink() {
-    local source="$1"
-    local target="$2"
-
-    if [ ! -e "$source" ]; then
-        echo "⚠️  Source $source doesn't exist, skipping..."
-        return 0
-    fi
-
-    # If target is already a symlink pointing to the right place, nothing to do
-    if [ -L "$target" ] && [ "$(readlink "$target")" = "$source" ]; then
-        echo "✅ $target already linked"
-        return 0
-    fi
-
-    # Backup existing file/dir (not a symlink to our source)
-    if [ -e "$target" ] || [ -L "$target" ]; then
-        mv "$target" "${target}.backup" || { echo "❌ Failed to backup $target"; return 1; }
-        echo "📦 Backed up $target → ${target}.backup"
-    fi
-
-    ln -s "$source" "$target" || { echo "❌ Failed to link $source to $target"; return 1; }
-    echo "✅ Linked $target"
-}
-
-git-rebase() {
-  # Define the target branch (defaults to master if $1 is empty)
-  local target="${1:-master}"
-
-  git stash && \
-  git checkout "$target" && \
-  git pull origin "$target" && \
-  git checkout - && \
-  git rebase "$target" && \
-  git stash apply
 }

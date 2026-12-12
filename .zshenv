@@ -1,44 +1,52 @@
-# Startup timer: start the clock for interactive shells (stored as ZSH_INIT_MS at the end of .zshrc)
+# Read by every zsh, including scripts and agent shells, so keep it static: no subprocesses.
+
+# Skip /etc/zprofile and /etc/zshrc. They run path_helper and `locale` on every start;
+# the parts that matter (PATH, LANG) are set here instead.
+unsetopt GLOBAL_RCS
+
 [[ -o interactive ]] && { zmodload zsh/datetime; typeset -gF _zsh_init_start=$EPOCHREALTIME }
 
-# Keep path/fpath free of duplicates when the shell is re-exec'd.
-typeset -gU path fpath
-
-export EDITOR='nvim'
+[[ -z $LANG ]] && export LANG=en_US.UTF-8
+export EDITOR=nvim
 export GIT_EDITOR=nvim
 export DOT="$HOME/repos/dot"
 export NODE_OPTIONS="--max-old-space-size=4096"
 export COLORTERM=truecolor
 export DOTNET_CLI_TELEMETRY_OPTOUT=1
 
-# Homebrew
+# Homebrew (static copy of `brew shellenv`)
+export HOMEBREW_PREFIX=/opt/homebrew
+export HOMEBREW_CELLAR=/opt/homebrew/Cellar
+export HOMEBREW_REPOSITORY=/opt/homebrew
 export HOMEBREW_NO_AUTO_UPDATE=1
-export LDFLAGS="-L/opt/homebrew/opt/libffi/lib"
-export CPPFLAGS="-I/opt/homebrew/opt/libffi/include"
-export PKG_CONFIG_PATH="/opt/homebrew/opt/libffi/lib/pkgconfig"
+export MANPATH="/opt/homebrew/share/man${MANPATH+:$MANPATH}:"
+export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}"
 
-# Language toolchains
-export GEM_HOME="$HOME/.gems"
 export GOPATH="$HOME/.go"
-export BUN_INSTALL="$HOME/.bun"
-export ZVM_INSTALL="$HOME/.zvm/self"
+export FNM_DIR="$HOME/.local/share/fnm"
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -d $SDKMAN_DIR/candidates/java/current ]] && export JAVA_HOME="$SDKMAN_DIR/candidates/java/current"
 export CARGO_NET_GIT_FETCH_WITH_CLI=true
+
+# PATH, highest priority first. Includes what /etc/paths and /etc/paths.d would add.
+# (N-/) drops entries that don't exist on this machine.
+typeset -gU path fpath
 path=(
-  "$GEM_HOME/bin"
-  "$BUN_INSTALL/bin"
-  "$HOME/.zvm/bin" "$ZVM_INSTALL"
+  $HOME/.cargo/bin
+  $HOME/.grok/bin
+  $FNM_DIR/aliases/default/bin
+  $SDKMAN_DIR/candidates/java/current/bin
+  /opt/homebrew/bin /opt/homebrew/sbin
+  /opt/homebrew/opt/libpq/bin
+  /opt/homebrew/share/google-cloud-sdk/bin
+  /usr/local/bin /System/Cryptexes/App/usr/bin /usr/bin /bin /usr/sbin /sbin
+  /Library/Apple/usr/bin /usr/local/share/dotnet
+  $HOME/.orbstack/bin
+  $GOPATH/bin
+  $HOME/.scripts
+  $HOME/.local/bin
   $path
-  "$GOPATH/bin"
-  "$HOME/.scripts"
-  "$HOME/.local/bin"
 )
+path=($^path(N-/))
 
-# grok (bin + completions)
-if [[ -d "$HOME/.grok/bin" ]]; then
-  path=("$HOME/.grok/bin" $path)
-  fpath=("$HOME/.grok/completions/zsh" $fpath)
-fi
-
-# Local secrets/overrides (not tracked in git)
-[[ -f "$HOME/.zshenv.local" ]] && source "$HOME/.zshenv.local"
-[[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
+[[ -f $HOME/.zshenv.local ]] && source $HOME/.zshenv.local

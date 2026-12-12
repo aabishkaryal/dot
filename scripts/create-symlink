@@ -3,38 +3,29 @@
 # Link one dotfile-managed source into place, backing up whatever is already
 # at the target. Handy for the symlink step in init.md.
 
-COMMAND_NAME="${0:t}"
-
-usage() {
-	exit_code="${1:-1}"
-	echo "Usage: $COMMAND_NAME SOURCE TARGET"
+if [[ $# -ne 2 || $1 == -h || $1 == --help ]]; then
+	echo "Usage: ${0:t} SOURCE TARGET"
 	echo "Create a managed symlink, backing up an existing target if needed."
-	exit "$exit_code"
-}
-
-if [ "${1:-}" = "-h" ] || [ "${1:-}" = "--help" ]; then
-	usage 0
+	[[ $1 == -h || $1 == --help ]] && exit 0 || exit 1
 fi
 
-if [ "$#" -ne 2 ]; then
-	usage
+source=$1
+target=$2
+
+if [[ ! -e $source ]]; then
+	echo "Source $source doesn't exist, skipping"
+	exit 0
 fi
 
-SOURCE="$1"
-TARGET="$2"
-FUNCTIONS_FILE="${HOME}/.functions"
-
-if [ ! -f "$FUNCTIONS_FILE" ]; then
-	SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-	FUNCTIONS_FILE="${SCRIPT_DIR}/../functions"
+if [[ -L $target && $(readlink "$target") == "$source" ]]; then
+	echo "$target already linked"
+	exit 0
 fi
 
-if [ ! -f "$FUNCTIONS_FILE" ]; then
-	echo "Error: could not find functions file with create_symlink"
-	exit 1
+mkdir -p "${target:h}" || exit 1
+if [[ -e $target || -L $target ]]; then
+	mv "$target" "$target.backup" || exit 1
+	echo "Backed up $target to $target.backup"
 fi
 
-. "$FUNCTIONS_FILE"
-
-mkdir -p "$(dirname "$TARGET")" || exit 1
-create_symlink "$SOURCE" "$TARGET"
+ln -s "$source" "$target" && echo "Linked $target"
