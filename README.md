@@ -1,85 +1,47 @@
-# Development Environment Setup
+# dot
 
-## Quick Setup
+My shell and agent setup for macOS (and the occasional Linux box). Most of the work happens in
+agent tools like Claude Code, T3 Code and cmux, so this repo holds only what those tools sit on
+top of: a fast zsh, the global agent instructions, and a light Neovim for reading files.
 
-Run the following command to setup your machine:
+## Setup
 
-```bash
-curl -o- https://raw.githubusercontent.com/aabishkaryal/dot/main/init.sh | zsh
+```sh
+git clone git@github.com:aabishkaryal/dot.git ~/repos/dot
+~/repos/dot/init.sh
 ```
 
-## Tools Needed
+`init.sh` is safe to re-run. It sets up git, installs a few base tools, oh-my-zsh and
+Powerlevel10k, then symlinks the config below into place. Existing files are moved to
+`<name>.backup` rather than overwritten. Install Node afterwards with `fnm install --lts`.
 
-The setup script will install most tools automatically, but ensure you have:
+## What's here
 
-- **macOS** (tested on macOS 10.15+)
-- **curl** (for downloading installers)
-- **git** (for cloning repositories)
-- **Internet connection** (for downloading dependencies)
+| Path | Linked to | What it is |
+|---|---|---|
+| `.claude/CLAUDE.md` | `~/.claude` | Global instructions for Claude Code. The rest of `~/.claude` (sessions, settings, skills) stays untracked. |
+| `skills/` | — | Agent skills I wrote, kept here for versioning. |
+| `.zshrc`, `.zshenv`, `.zprofile`, `*.mac`, `*.linux` | `~/` | zsh with oh-my-zsh and Powerlevel10k, split by platform. |
+| `functions` | `~/.functions` | Shell helpers (`secret`/`secret-set` for Keychain, git branch cleanup, `mkcd`, ...). |
+| `scripts/` | `~/.scripts` (on `PATH`) | Small media and PDF utilities. |
+| `nvim/` | `~/.config/nvim` | Neovim as a viewer: Tokyo Night, Treesitter, Telescope. No LSP or IDE features. |
+| `tmux/` | `~/.config/tmux` | Lean tmux config, kept for when it is needed. |
+| `cmux/`, `ghostty/` | `~/.config/...` | cmux settings. cmux also reads the Ghostty config for font and theme. |
+| `.ssh/config` | `~/.ssh/config` | Shared SSH defaults only. |
 
-The script automatically installs:
-- Homebrew (macOS package manager)
-- Node.js via NVM (versions 18 and 20)
-- Tmux Plugin Manager
-- Oh My Zsh and plugins (via existing dotfile configs)
+## Local, untracked files
 
-## Post-Setup Configuration
+This repo is public. Anything personal or machine-specific goes in files git ignores:
 
-After running the setup script, configure your local environment variables:
+| File | For |
+|---|---|
+| `~/.zshenv.local` | Secrets and environment variables (template: `.zshenv.local.template`) |
+| `~/.zshrc.local` | Machine-specific aliases and functions |
+| `~/.ssh/config.local` | Personal SSH hosts (included by `.ssh/config`) |
 
-1. **Edit the local environment file**:
-   ```bash
-   # The setup script creates ~/.zshenv.local from template
-   nano ~/.zshenv.local
-   ```
+Prefer the Keychain helpers in `functions` over plain-text secrets.
 
-2. **Add your API keys, tokens, and secrets**:
-   ```bash
-   # In ~/.zshenv.local, replace placeholders with your actual values:
-   export GITHUB_PERSONAL_ACCESS_TOKEN="your_actual_token_here"
-   export OTHER_API_KEY="your_api_key_here"
-   export SECRET_VALUE="your_secret_here"
-   ```
+## Neovim keys
 
-3. **Reload your shell configuration**:
-   ```bash
-   source ~/.zshenv
-   # or restart your terminal
-   ```
-
-**Note**: The `.zshenv.local` file is not tracked in git, so your secrets remain secure.
-
-## Security
-
-This dotfiles repository uses a secure token management system:
-
-- **Template files**: `.zshenv.local.template` contains placeholders for sensitive data
-- **Local files**: `.zshenv.local` is created locally and not tracked in git
-- **Environment variables**: All tools (MCP, etc.) use environment variables instead of hardcoded tokens
-
-## What's Included
-
-- **Shell configuration**: zsh with Oh My Zsh and plugins
-- **Editor**: Neovim with LSP, plugins, and custom configuration  
-- **Terminal**: Kitty and cmux (Ghostty-based), both on the same custom theme
-- **Multiplexer**: Tmux with plugin manager and custom configuration
-- **Development tools**: Node.js, Go, Java, Android SDK paths
-- **Claude Code**: MCP servers and AI development tools
-- **Scripts**: Custom utility scripts for development workflows
-
-## Manual Setup (Alternative)
-
-If you prefer manual setup:
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/aabishkaryal/dot.git ~/repos/dot
-   cd ~/repos/dot
-   ```
-
-2. Run the setup script:
-   ```bash
-   ./init.sh
-   ```
-
-3. Follow the post-setup configuration steps above.
+Leader is space. `<leader>ff` find files, `<leader>fg` grep, `<leader>fb` buffers,
+`<leader>fr` recent files. Buffers reload automatically when an agent changes a file on disk.

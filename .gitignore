@@ -4,8 +4,6 @@
 .DS_Store
 __pycache__/
 
-**/packer_compiled.lua
-
 # Local environment files (not tracked to keep secrets secure)
 .*.local
 .env

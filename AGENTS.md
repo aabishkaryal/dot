@@ -1,22 +1,16 @@
-### 1. Core Principles
-*   **Senior Engineer Standard**: Write clean, maintainable code that a senior engineer would approve.
-*   **Pragmatic Minimalism**: Make the smallest change possible to solve the problem correctly.
-*   **Zero Speculation**: Touch only necessary files; avoid "cleanup" or refactors unless requested.
-*   **Pragmatism**: Question assumptions, surface tradeoffs, and involve the user when decisions aren't deterministic.
+# Working in this repo
 
-### 2. Operational Workflow
-*   **Plan First**: For tasks with 3+ steps or architectural changes, write a plan to `tasks/todo.md`.
-*   **Verification**: Never mark a task complete without evidence (tests, logs, or behavior diffs).
-*   **Subtasking**: Offload research or parallel analysis to focused sub-processes to keep the main context clean.
-*   **Elegance**: Pause for non-trivial changes to ask if there is a more elegant, non-hacky solution.
-*   **Autonomous Debugging**: Fix bugs by finding root causes from logs/errors without requiring hand-holding.
+These are personal dotfiles, symlinked into `$HOME` by `init.sh`. Editing a file here changes the
+live config immediately.
 
-### 3. Engineering & Git Standards
-*   **Dependencies**: Always use package managers (npm, pip, go mod, etc.)—never edit lockfiles or dependency manifests manually.
-*   **Atomic Commits**: Break changes into small, functional units with clear, descriptive messages.
-*   **Stealth**: Never mention AI tools or internal protocols in git commits, comments, or documentation.
-*   **Security**: Never hardcode credentials; validate inputs and follow security best practices.
-
-### 4. Self-Improvement Loop
-*   **Lessons Learned**: After every user correction, update `tasks/lessons.md` with a rule to prevent repetition.
-*   **Failure Analysis**: Identify the specific failure mode and apply the corrective rule immediately.
+- **This repo is public.** Never commit secrets, IP addresses, hostnames of personal or work
+  machines, or client-specific tooling. Those belong in the untracked `~/.zshenv.local`,
+  `~/.zshrc.local` and `~/.ssh/config.local` (see README).
+- **Keep it lean.** Only add config for tools that are installed and used. Remove config when a
+  tool goes away.
+- **Verify before committing:**
+  - zsh: `script -q /dev/null zsh -i -c exit` must print no errors (a pseudo-terminal avoids
+    false gitstatus warnings).
+  - Neovim: `nvim --headless +qa` must print nothing.
+  - SSH: compare `ssh -G <host>` before and after.
+- Small, focused commits. Never mention AI tools in commits, comments or docs.
