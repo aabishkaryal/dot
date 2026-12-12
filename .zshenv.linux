@@ -1,5 +1,0 @@
-# Go (Linux: binary in /usr/local/go)
-export PATH="$PATH:/usr/local/go/bin"
-
-# Goland IDE
-export PATH="$PATH:/opt/goland/bin"

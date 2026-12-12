@@ -1,4 +1,2 @@
-if [[ "$(uname -s)" == "Darwin" ]]; then
-  # OrbStack: command-line tools and integration
-  source ~/.orbstack/shell/init.zsh 2>/dev/null || :
-fi
+# OrbStack: command-line tools and integration
+source ~/.orbstack/shell/init.zsh 2>/dev/null || :
