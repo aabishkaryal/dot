@@ -1,4 +1,4 @@
 font-family = FiraCode Nerd Font
 
-# Tokyo Night theme (matches kitty + tmux + nvim)
+# Tokyo Night theme (matches tmux + nvim)
 theme = TokyoNight Night

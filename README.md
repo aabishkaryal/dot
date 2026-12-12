@@ -18,9 +18,10 @@ written so an agent can run through it for you.
 | `.agents/skills/` | `~/.agents` | Shared skill library for every agent tool, including my own (`grill-me`, `orchestrate-work`). `.skill-lock.json` records where installed skills came from, so `npx skills` keeps managing them. |
 | `.zshenv`, `.zshrc` | `~/` | Plain zsh tuned for startup: no framework, no subprocesses before the prompt, a small built-in prompt with async git status, completion and history loaded off the startup path, tools like SDKMAN loaded on first use. Reaches the prompt as fast as an empty config. |
 | `functions` | `~/.functions` | Shell helpers (`secret`/`secret-set` for Keychain, git branch cleanup, `mkcd`, ...). |
-| `scripts/` | `~/.scripts` (on `PATH`) | Small media and PDF utilities. |
+| `scripts/` | `~/.scripts` (on `PATH`) | `audio` (video to MP3), `remove_pdf_page`, `create-symlink`. |
+| `docs/` | — | Runbooks, such as production server hardening. |
 | `nvim/` | `~/.config/nvim` | Neovim as a viewer: Tokyo Night, Treesitter, Telescope. No LSP or IDE features. |
-| `tmux/` | `~/.config/tmux` | Lean tmux config, kept for when it is needed. |
+| `tmux/` | `~/.config/tmux` | Lean tmux config with the Tokyo Night theme. No plugins. |
 | `cmux/`, `ghostty/` | `~/.config/...` | cmux settings. cmux also reads the Ghostty config for font and theme. |
 | `.ssh/config` | `~/.ssh/config` | Shared SSH defaults only. |
 

@@ -71,7 +71,6 @@ touch ~/.zshrc.local ~/.ssh/config.local && chmod 600 ~/.ssh/config.local
 
 ```sh
 fnm install --lts && fnm default lts-latest
-git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
 defaults write -g ApplePressAndHoldEnabled -bool false   # key repeat instead of accent popup
 exec zsh
 nvim --headless "+Lazy! install" +qa                      # plugins; Treesitter parsers follow on first launch
