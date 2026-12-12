@@ -3,11 +3,6 @@
 .idea/
 .DS_Store
 __pycache__/
-beets/library.db
-beets/state.pickle
-beets/spotify_token.json
-
-nvim.*
 
 **/packer_compiled.lua
 
@@ -16,7 +11,6 @@ nvim.*
 .env
 .env.*
 
-nvim.backup/
 .claude/*
 !.claude/agents/
 !.claude/CLAUDE.md

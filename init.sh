@@ -184,7 +184,6 @@ create_symlink "$DOTFILES_DIR/.zshrc" "$HOME/.zshrc"
 create_symlink "$DOTFILES_DIR/.zshenv" "$HOME/.zshenv"
 create_symlink "$DOTFILES_DIR/.zshrc.$PLATFORM" "$HOME/.zshrc.$PLATFORM"
 create_symlink "$DOTFILES_DIR/.zshenv.$PLATFORM" "$HOME/.zshenv.$PLATFORM"
-create_symlink "$DOTFILES_DIR/beets" "$HOME/.config/beets"
 create_symlink "$DOTFILES_DIR/nvim" "$HOME/.config/nvim"
 create_symlink "$DOTFILES_DIR/tmux" "$HOME/.config/tmux"
 create_symlink "$DOTFILES_DIR/.ssh/config" "$HOME/.ssh/config"
@@ -193,7 +192,6 @@ create_symlink "$DOTFILES_DIR/scripts" "$HOME/.scripts"
 create_symlink "$DOTFILES_DIR/.claude" "$HOME/.claude"
 
 # macOS-only symlinks
-create_symlink "$DOTFILES_DIR/kitty" "$HOME/.config/kitty"
 create_symlink "$DOTFILES_DIR/cmux" "$HOME/.config/cmux"
 create_symlink "$DOTFILES_DIR/ghostty" "$HOME/.config/ghostty"
 
