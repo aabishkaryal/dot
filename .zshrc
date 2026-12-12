@@ -164,10 +164,10 @@ chpwd_functions+=(_fnm_switch)
 _fnm_switch
 
 # Prompt, modelled on the old Powerlevel10k "lean" look:
-#    ~/dir  branch* ·········· ✘1 4s ✦1  3.12.1  22.24.0 user@host
+#    ~/dir  branch* ·········· ✘1 4s ✦1  v  v user@host
 #   ❯
 # Nothing here starts a process: the git branch is read from .git/HEAD, dirty/ahead/behind come
-# from a background git call, and Python/Node versions are read from the binaries' install paths.
+# from a background git call, and Python/Node sources are worked out from PATH.
 typeset -g _p_branch _p_gitdir _p_state _p_fd _p_t0 _p_ec=0 _p_took _p_nl _p_rt _p_rt_key _p_ssh
 [[ -n $SSH_CONNECTION ]] && _p_ssh=' %F{180}%n@%m%f'
 # Nerd Font icons: Apple, git branch, Python, Node.
@@ -212,38 +212,25 @@ _p_git_start() {
   zle -F $_p_fd _p_git_done
 }
 
-# Version of a binary from its resolved install path (…/v22.24.0/…, …/cpython-3.12.1-…/…).
-_p_path_version() {
-  setopt local_options extended_glob
-  REPLY=
-  local c
-  for c in ${(s:/:)1}; do
-    [[ $c == (#b)(|*[^0-9.])([0-9]##.[0-9]##.[0-9]##)(|[^0-9]*) ]] && { REPLY=$match[2]; return 0 }
-  done
-  return 1
-}
 _p_which() {
   local d
   for d in $path; do [[ -x $d/$1 && ! -d $d/$1 ]] && { REPLY=$d/$1; return 0 }; done
   return 1
 }
-# Python and Node versions, recomputed only when PATH changes (venv activate, fnm switch, ...).
+# Which Python and Node are active: v = virtualenv / fnm-managed, s = system or Homebrew.
+# Recomputed only when PATH changes (venv activate, fnm switch, ...).
 _p_runtimes() {
   [[ $PATH == $_p_rt_key ]] && return
   _p_rt_key=$PATH _p_rt=
-  local REPLY bin
-  if _p_which python || _p_which python3; then
-    bin=${REPLY:A}
-    if ! _p_path_version $bin; then
-      # e.g. Apple's /usr/bin/python3: ask it once, then remember the answer on disk.
-      local cache=$HOME/.cache/zsh/version${bin//\//_}
-      if [[ -s $cache && ! $cache -ot $bin ]]; then read -r REPLY < $cache
-      else REPLY=$($bin --version 2>&1); REPLY=${REPLY##* }; mkdir -p ${cache:h}; print -r -- $REPLY >| $cache
-      fi
-    fi
-    [[ -n $REPLY ]] && _p_rt+=" %F{37}$_p_i_py ${REPLY}%f"
+  local REPLY
+  if [[ -n $VIRTUAL_ENV ]]; then _p_rt+=" %F{37}$_p_i_py v%f"
+  elif _p_which python3; then _p_rt+=" %F{37}$_p_i_py s%f"
   fi
-  if _p_which node && _p_path_version ${REPLY:A}; then _p_rt+=" %F{70}$_p_i_node ${REPLY}%f"; fi
+  if _p_which node; then
+    if [[ $REPLY == $FNM_DIR/* || $REPLY == */fnm_multishells/* ]]; then _p_rt+=" %F{70}$_p_i_node v%f"
+    else _p_rt+=" %F{70}$_p_i_node s%f"
+    fi
+  fi
 }
 
 # Assemble PROMPT from the pieces, padding line 1 with dots to the terminal width.
