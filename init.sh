@@ -180,7 +180,6 @@ fi
 # Create symlinks for config files
 create_symlink "$DOTFILES_DIR/.zprofile" "$HOME/.zprofile"
 create_symlink "$DOTFILES_DIR/functions" "$HOME/.functions"
-create_symlink "$DOTFILES_DIR/phil-services" "$HOME/.phil-services"
 create_symlink "$DOTFILES_DIR/.zshrc" "$HOME/.zshrc"
 create_symlink "$DOTFILES_DIR/.zshenv" "$HOME/.zshenv"
 create_symlink "$DOTFILES_DIR/.zshrc.$PLATFORM" "$HOME/.zshrc.$PLATFORM"

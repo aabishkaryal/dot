@@ -8,14 +8,9 @@ eval "$(~/.rbenv/bin/rbenv init - --no-rehash zsh)" 2>/dev/null
 
 # System upgrade alias
 alias sys-upgrade="sudo apt update && sudo apt upgrade -y && sudo apt autoremove -y"
-alias vpn-up="$HOME/repos/dot/scripts/phil-vpn up"
-alias vpn-down="$HOME/repos/dot/scripts/phil-vpn down"
-alias vpn-status="$HOME/repos/dot/scripts/phil-vpn status"
 
 # keg-only: psql from brew libpq
 export PATH="/home/linuxbrew/.linuxbrew/opt/libpq/bin:$PATH"
-pg() { phil-db pg "$@"; }
-mongo() { phil-db mongo "$@"; }
 
 # nvm is the default node/npm (loaded last in .zshrc); use bnpm for Homebrew's npm explicitly
 alias bnpm="/home/linuxbrew/.linuxbrew/bin/npm"
