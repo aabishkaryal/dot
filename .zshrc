@@ -163,16 +163,15 @@ _fnm_switch() {
 chpwd_functions+=(_fnm_switch)
 _fnm_switch
 
-# Prompt: folder, git branch, then status and duration of the last command; ❯ below.
-# Branch comes from .git/HEAD (no subprocess); dirty/ahead/behind arrive asynchronously.
-setopt PROMPT_SUBST
-typeset -g _p_branch _p_gitdir _p_state _p_git _p_took _p_t0 _p_fd _p_nl _p_ssh
-# Git part of the prompt: green branch when clean, yellow with * and ⇡⇣ when not.
-_p_git_render() {
-  _p_git=
-  [[ -n $_p_branch ]] && _p_git=" %F{${${_p_state:+yellow}:-green}}$_p_branch$_p_state%f"
-}
-[[ -n $SSH_CONNECTION ]] && _p_ssh='%F{242}%n@%m%f '
+# Prompt, modelled on the old Powerlevel10k "lean" look:
+#    ~/dir  branch* ·········· ✘1 4s ✦1  3.12.1  22.24.0 user@host
+#   ❯
+# Nothing here starts a process: the git branch is read from .git/HEAD, dirty/ahead/behind come
+# from a background git call, and Python/Node versions are read from the binaries' install paths.
+typeset -g _p_branch _p_gitdir _p_state _p_fd _p_t0 _p_ec=0 _p_took _p_nl _p_rt _p_rt_key _p_ssh
+[[ -n $SSH_CONNECTION ]] && _p_ssh=' %F{180}%n@%m%f'
+# Nerd Font icons: Apple, git branch, Python, Node.
+typeset -g _p_i_os=$'\uf179' _p_i_git=$'\uf126' _p_i_py=$'\ue73c' _p_i_node=$'\ue718'
 
 _p_find_branch() {
   _p_branch= _p_gitdir=
@@ -203,8 +202,7 @@ _p_git_done() {
   done
   zle -F $fd; exec {fd}<&-; _p_fd=
   _p_state="$dirty$ab"
-  _p_git_render
-  zle reset-prompt
+  _p_build && zle reset-prompt
 }
 
 _p_git_start() {
@@ -214,35 +212,87 @@ _p_git_start() {
   zle -F $_p_fd _p_git_done
 }
 
+# Version of a binary from its resolved install path (…/v22.24.0/…, …/cpython-3.12.1-…/…).
+_p_path_version() {
+  setopt local_options extended_glob
+  REPLY=
+  local c
+  for c in ${(s:/:)1}; do
+    [[ $c == (#b)(|*[^0-9.])([0-9]##.[0-9]##.[0-9]##)(|[^0-9]*) ]] && { REPLY=$match[2]; return 0 }
+  done
+  return 1
+}
+_p_which() {
+  local d
+  for d in $path; do [[ -x $d/$1 && ! -d $d/$1 ]] && { REPLY=$d/$1; return 0 }; done
+  return 1
+}
+# Python and Node versions, recomputed only when PATH changes (venv activate, fnm switch, ...).
+_p_runtimes() {
+  [[ $PATH == $_p_rt_key ]] && return
+  _p_rt_key=$PATH _p_rt=
+  local REPLY bin
+  if _p_which python || _p_which python3; then
+    bin=${REPLY:A}
+    if ! _p_path_version $bin; then
+      # e.g. Apple's /usr/bin/python3: ask it once, then remember the answer on disk.
+      local cache=$HOME/.cache/zsh/version${bin//\//_}
+      if [[ -s $cache && ! $cache -ot $bin ]]; then read -r REPLY < $cache
+      else REPLY=$($bin --version 2>&1); REPLY=${REPLY##* }; mkdir -p ${cache:h}; print -r -- $REPLY >| $cache
+      fi
+    fi
+    [[ -n $REPLY ]] && _p_rt+=" %F{37}$_p_i_py ${REPLY}%f"
+  fi
+  if _p_which node && _p_path_version ${REPLY:A}; then _p_rt+=" %F{70}$_p_i_node ${REPLY}%f"; fi
+}
+
+# Assemble PROMPT from the pieces, padding line 1 with dots to the terminal width.
+_p_build() {
+  setopt local_options extended_glob
+  local dir=${(%):-%~} git= err= jobs=${(%):-%(1j. %F{70}✦%j%f.)}
+  [[ -n $_p_branch ]] && git=" %F{${${_p_state:+178}:-76}}$_p_i_git ${_p_branch//\%/%%}${_p_state}%f"
+  (( _p_ec )) && err=" %F{160}✘$_p_ec%f"
+  local left="$_p_i_os %F{31}${dir//\%/%%}%f$git" right="${err}${_p_took}${jobs}${_p_rt}${_p_ssh}"
+  local lw=${(m)#${${(%)left}//$'\e'\[[0-9;]#m}} rw=${(m)#${${(%)right}//$'\e'\[[0-9;]#m}}
+  local -i fill=$(( COLUMNS - lw - rw - 1 ))
+  local line1=$left
+  (( fill > 1 )) && line1+=" %F{244}${(l:fill-1::·:)}%f$right"
+  PROMPT="$_p_nl$line1"$'\n''%(?.%F{76}.%F{196})❯%f '
+}
+
 _p_preexec() { _p_t0=$EPOCHREALTIME }
 
 _p_precmd() {
+  _p_ec=$?
   _p_took=
   if [[ -n $_p_t0 ]]; then
     local -i s=$(( EPOCHREALTIME - _p_t0 ))
-    if (( s >= 60 )); then _p_took=" %F{yellow}$(( s / 60 ))m$(( s % 60 ))s%f"
-    elif (( s >= 3 )); then _p_took=" %F{yellow}${s}s%f"
+    if (( s >= 60 )); then _p_took=" %F{101}$(( s / 60 ))m$(( s % 60 ))s%f"
+    elif (( s >= 3 )); then _p_took=" %F{101}${s}s%f"
     fi
     _p_t0=
   fi
   local old=$_p_gitdir
   _p_find_branch
   [[ $_p_gitdir != $old ]] && _p_state=
-  _p_git_render
+  _p_runtimes
+  _p_build
   _p_git_start
-  PROMPT="$_p_nl$_p_ssh%F{blue}%~%f\$_p_git%(?.. %F{red}✘%?%f)$_p_took"$'\n''%(?.%F{magenta}.%F{red})❯%f '
   _p_nl=$'\n'
 }
 
+# Re-pad line 1 when the window is resized.
+TRAPWINCH() { _p_build; zle && zle reset-prompt }
+
 # Transient prompt: once a command runs, its prompt collapses to just ❯.
 _p_line_finish() {
-  PROMPT='%(?.%F{magenta}.%F{red})❯%f '
+  PROMPT='%(?.%F{76}.%F{196})❯%f '
   zle reset-prompt
 }
 zle -N zle-line-finish _p_line_finish
 
 preexec_functions+=(_p_preexec)
-precmd_functions+=(_p_precmd)
+precmd_functions=(_p_precmd $precmd_functions)
 
 [[ -f $HOME/.zshrc.local ]] && source $HOME/.zshrc.local
 
