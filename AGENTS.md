@@ -10,8 +10,8 @@ tool, update `init.md` too.
 - **Keep it lean.** Only add config for tools that are installed and used. Remove config when a
   tool goes away.
 - **Verify before committing:**
-  - zsh: `script -q /dev/null zsh -i -c exit` must print no errors (a pseudo-terminal avoids
-    false gitstatus warnings).
+  - zsh: `zsh -i -c exit` must print nothing. Startup must stay free of subprocesses
+    (`$(...)`, `eval "$(tool init)"`, `$commands[...]`, `zstyle`): load slow things on first use.
   - Neovim: `nvim --headless +qa` must print nothing.
   - SSH: compare `ssh -G <host>` before and after.
 - Small, focused commits. Never mention AI tools in commits, comments or docs.
