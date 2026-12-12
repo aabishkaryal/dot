@@ -1,7 +1,8 @@
 # Working in this repo
 
-These are personal dotfiles, symlinked into `$HOME` by `init.sh`. Editing a file here changes the
-live config immediately.
+These are personal dotfiles for macOS, symlinked into `$HOME` as described in `init.md`. Editing a
+file here changes the live config immediately. When you add or remove a linked file or a required
+tool, update `init.md` too.
 
 - **This repo is public.** Never commit secrets, IP addresses, hostnames of personal or work
   machines, or client-specific tooling. Those belong in the untracked `~/.zshenv.local`,

@@ -1,8 +1,7 @@
 #!/bin/zsh
 
-# Link one dotfile-managed source into place without rerunning init.sh.
-# This is useful for applying a single config on an existing machine while
-# preserving the same backup behavior used by the clean-machine bootstrap.
+# Link one dotfile-managed source into place, backing up whatever is already
+# at the target. Handy for the symlink step in init.md.
 
 COMMAND_NAME="${0:t}"
 

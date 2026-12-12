@@ -1,19 +1,13 @@
 # dot
 
-My shell and agent setup for macOS (and the occasional Linux box). Most of the work happens in
-agent tools like Claude Code, T3 Code and cmux, so this repo holds only what those tools sit on
-top of: a fast zsh, the global agent instructions, and a light Neovim for reading files.
+My shell and agent setup for macOS. Most of the work happens in agent tools like Claude Code,
+T3 Code and cmux, so this repo holds only what those tools sit on top of: a fast zsh, agent
+instructions and skills, and a light Neovim for reading files.
 
 ## Setup
 
-```sh
-git clone git@github.com:aabishkaryal/dot.git ~/repos/dot
-~/repos/dot/init.sh
-```
-
-`init.sh` is safe to re-run. It sets up git, installs a few base tools, oh-my-zsh and
-Powerlevel10k, then symlinks the config below into place. Existing files are moved to
-`<name>.backup` rather than overwritten. Install Node afterwards with `fnm install --lts`.
+Follow [init.md](init.md). It lists the tools to install and the symlinks to create, and it's
+written so an agent can run through it for you.
 
 ## What's here
 
@@ -22,7 +16,7 @@ Powerlevel10k, then symlinks the config below into place. Existing files are mov
 | `.claude/CLAUDE.md` | `~/.claude` | Global instructions for Claude Code. |
 | `.claude/skills/` | `~/.claude/skills` | Skills Claude Code loads. Most are links into `.agents/skills`; the rest are Claude-only (Cloudflare and similar). Sessions and settings in `~/.claude` stay untracked. |
 | `.agents/skills/` | `~/.agents` | Shared skill library for every agent tool, including my own (`grill-me`, `orchestrate-work`). `.skill-lock.json` records where installed skills came from, so `npx skills` keeps managing them. |
-| `.zshrc`, `.zshenv`, `.zprofile`, `*.mac`, `*.linux` | `~/` | zsh with oh-my-zsh and Powerlevel10k, split by platform. |
+| `.zshrc`, `.zshenv`, `.zprofile` | `~/` | Plain zsh, no framework: Powerlevel10k prompt, `z` via zoxide, cached completion. Starts in about 150 ms. |
 | `functions` | `~/.functions` | Shell helpers (`secret`/`secret-set` for Keychain, git branch cleanup, `mkcd`, ...). |
 | `scripts/` | `~/.scripts` (on `PATH`) | Small media and PDF utilities. |
 | `nvim/` | `~/.config/nvim` | Neovim as a viewer: Tokyo Night, Treesitter, Telescope. No LSP or IDE features. |
