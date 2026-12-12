@@ -4,11 +4,9 @@ eval "$(/opt/homebrew/bin/brew shellenv)"
 fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
 
 # macOS-only aliases
-export ARCHFLAGS="-arch x86_64"
 alias x86="arch -x86_64"
 alias disablesleep="sudo pmset -a disablesleep"
 alias rm="trash"
-alias perf="sudo asitop --max_count 30"
 alias sed="gsed"
 alias nq="networkquality"
 alias bnpm="/opt/homebrew/bin/npm"

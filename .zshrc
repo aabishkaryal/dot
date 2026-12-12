@@ -1,12 +1,8 @@
 #! /bin/zsh
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-(( ${+commands[direnv]} )) && emulate zsh -c "$(direnv export zsh)"
-
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
-
-(( ${+commands[direnv]} )) && emulate zsh -c "$(direnv hook zsh)"
 
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="powerlevel10k/powerlevel10k"
@@ -44,7 +40,6 @@ alias vi="nvim"
 alias oldvim="\vim"
 alias oldvi="\vi"
 alias lg="lazygit"
-alias ldo="lazydocker"
 alias docker-compose='docker compose'
 
 [[ -f "$HOME/.functions" ]] && source "$HOME/.functions"
@@ -77,6 +72,3 @@ if (( ${+_zsh_init_start} )); then
   ZSH_INIT_MS=${$(( (EPOCHREALTIME - _zsh_init_start) * 1000 ))%.*}
   unset _zsh_init_start
 fi
-
-# Kiro IDE terminal shell integration
-[[ "$TERM_PROGRAM" == "kiro" ]] && . "$(kiro --locate-shell-integration-path zsh)"
