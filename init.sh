@@ -65,6 +65,7 @@ create_symlink "$DOTFILES_DIR/functions" "$HOME/.functions"
 create_symlink "$DOTFILES_DIR/scripts" "$HOME/.scripts"
 create_symlink "$DOTFILES_DIR/.ssh/config" "$HOME/.ssh/config"
 create_symlink "$DOTFILES_DIR/.claude" "$HOME/.claude"
+create_symlink "$DOTFILES_DIR/.agents" "$HOME/.agents"
 create_symlink "$DOTFILES_DIR/nvim" "$HOME/.config/nvim"
 create_symlink "$DOTFILES_DIR/tmux" "$HOME/.config/tmux"
 if [ "$PLATFORM" = "mac" ]; then

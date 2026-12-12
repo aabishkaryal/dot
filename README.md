@@ -19,8 +19,9 @@ Powerlevel10k, then symlinks the config below into place. Existing files are mov
 
 | Path | Linked to | What it is |
 |---|---|---|
-| `.claude/CLAUDE.md` | `~/.claude` | Global instructions for Claude Code. The rest of `~/.claude` (sessions, settings, skills) stays untracked. |
-| `skills/` | — | Agent skills I wrote, kept here for versioning. |
+| `.claude/CLAUDE.md` | `~/.claude` | Global instructions for Claude Code. |
+| `.claude/skills/` | `~/.claude/skills` | Skills Claude Code loads. Most are links into `.agents/skills`; the rest are Claude-only (Cloudflare and similar). Sessions and settings in `~/.claude` stay untracked. |
+| `.agents/skills/` | `~/.agents` | Shared skill library for every agent tool, including my own (`grill-me`, `orchestrate-work`). `.skill-lock.json` records where installed skills came from, so `npx skills` keeps managing them. |
 | `.zshrc`, `.zshenv`, `.zprofile`, `*.mac`, `*.linux` | `~/` | zsh with oh-my-zsh and Powerlevel10k, split by platform. |
 | `functions` | `~/.functions` | Shell helpers (`secret`/`secret-set` for Keychain, git branch cleanup, `mkcd`, ...). |
 | `scripts/` | `~/.scripts` (on `PATH`) | Small media and PDF utilities. |

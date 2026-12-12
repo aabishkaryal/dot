@@ -12,3 +12,6 @@ __pycache__/
 .claude/*
 !.claude/agents/
 !.claude/CLAUDE.md
+!.claude/skills/
+.claude/skills/.trash/
+.claude/skills/synced/
