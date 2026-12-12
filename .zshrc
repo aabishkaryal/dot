@@ -164,10 +164,10 @@ chpwd_functions+=(_fnm_switch)
 _fnm_switch
 
 # Prompt, modelled on the old Powerlevel10k "lean" look:
-#    ~/dir  branch* ·········· ✘1 4s ✦1  v  v user@host
+#    ~/dir  branch* ·········· ✘1 4s ✦1  3.12.1 v  22.24.0 v user@host
 #   ❯
 # Nothing here starts a process: the git branch is read from .git/HEAD, dirty/ahead/behind come
-# from a background git call, and Python/Node sources are worked out from PATH.
+# from a background git call, and Python/Node versions are read from the binaries' install paths.
 typeset -g _p_branch _p_gitdir _p_state _p_fd _p_t0 _p_ec=0 _p_took _p_nl _p_rt _p_rt_key _p_ssh
 [[ -n $SSH_CONNECTION ]] && _p_ssh=' %F{180}%n@%m%f'
 # Nerd Font icons: Apple, git branch, Python, Node.
@@ -217,19 +217,33 @@ _p_which() {
   for d in $path; do [[ -x $d/$1 && ! -d $d/$1 ]] && { REPLY=$d/$1; return 0 }; done
   return 1
 }
-# Which Python and Node are active: v = virtualenv / fnm-managed, s = system or Homebrew.
+# Version of binary $1: read from its install path (…/v22.24.0/…, …/cpython-3.12.1-…/…);
+# if the path has none (Apple's python3), ask the binary once and cache the answer on disk.
+_p_version() {
+  setopt local_options extended_glob
+  local c bin=$1 cache
+  for c in ${(s:/:)bin}; do
+    [[ $c == (#b)(|*[^0-9.])([0-9]##.[0-9]##.[0-9]##)(|[^0-9]*) ]] && { REPLY=$match[2]; return 0 }
+  done
+  cache=$HOME/.cache/zsh/version${bin//\//_}
+  if [[ -s $cache && ! $cache -ot $bin ]]; then read -r REPLY < $cache
+  else REPLY=$($bin --version 2>&1); REPLY=${${REPLY##* }#v}; mkdir -p ${cache:h}; print -r -- $REPLY >| $cache
+  fi
+  [[ -n $REPLY ]]
+}
+# Python and Node: version plus v (virtualenv / fnm) or s (system / Homebrew).
 # Recomputed only when PATH changes (venv activate, fnm switch, ...).
 _p_runtimes() {
   [[ $PATH == $_p_rt_key ]] && return
   _p_rt_key=$PATH _p_rt=
-  local REPLY
-  if [[ -n $VIRTUAL_ENV ]]; then _p_rt+=" %F{37}$_p_i_py v%f"
-  elif _p_which python3; then _p_rt+=" %F{37}$_p_i_py s%f"
+  local REPLY kind
+  if _p_which python3; then
+    kind=s; [[ -n $VIRTUAL_ENV ]] && kind=v
+    _p_version ${REPLY:A} && _p_rt+=" %F{37}$_p_i_py $REPLY $kind%f"
   fi
   if _p_which node; then
-    if [[ $REPLY == $FNM_DIR/* || $REPLY == */fnm_multishells/* ]]; then _p_rt+=" %F{70}$_p_i_node v%f"
-    else _p_rt+=" %F{70}$_p_i_node s%f"
-    fi
+    kind=s; [[ $REPLY == $FNM_DIR/* || $REPLY == */fnm_multishells/* ]] && kind=v
+    _p_version ${REPLY:A} && _p_rt+=" %F{70}$_p_i_node $REPLY $kind%f"
   fi
 }
 
