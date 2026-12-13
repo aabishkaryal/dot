@@ -14,7 +14,7 @@ written so an agent can run through it for you.
 | Path | Linked to | What it is |
 |---|---|---|
 | `.claude/CLAUDE.md` | `~/.claude` | Global instructions for Claude Code. |
-| `.claude/skills/` | `~/.claude/skills` | Skills Claude Code loads. Most are links into `.agents/skills`; the rest are Claude-only (Cloudflare and similar). Sessions and settings in `~/.claude` stay untracked. |
+| `.claude/skills/` | `~/.claude/skills` | Skills Claude Code loads, as links into `.agents/skills`. Sessions and settings in `~/.claude` stay untracked. |
 | `.agents/skills/` | `~/.agents` | Shared skill library for every agent tool, including my own (`grill-me`, `orchestrate-work`). `.skill-lock.json` records where installed skills came from, so `npx skills` keeps managing them. |
 | `.zshenv`, `.zshrc` | `~/` | Plain zsh tuned for startup: no framework, no subprocesses before the prompt, a small built-in prompt with async git status, completion and history loaded off the startup path, tools like SDKMAN loaded on first use. Reaches the prompt as fast as an empty config. |
 | `functions` | `~/.functions` | Shell helpers (`secret`/`secret-set` for Keychain, git branch cleanup, `mkcd`, ...). |
