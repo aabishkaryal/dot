@@ -49,6 +49,9 @@ ln -sfn $D/scripts     ~/.scripts
 ln -sfn $D/.ssh/config ~/.ssh/config
 ln -sfn $D/.claude     ~/.claude
 ln -sfn $D/.agents     ~/.agents
+mkdir -p ~/.codex ~/.kiro/steering   # one set of instructions for every agent
+ln -sfn $D/.claude/CLAUDE.md ~/.codex/AGENTS.md
+ln -sfn $D/.claude/CLAUDE.md ~/.kiro/steering/AGENTS.md
 ln -sfn $D/nvim        ~/.config/nvim
 ln -sfn $D/tmux        ~/.config/tmux
 ln -sfn $D/cmux        ~/.config/cmux
