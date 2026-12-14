@@ -14,6 +14,8 @@
 - **Implement cleanly.** Use clear names, simple control flow, project conventions, and meaningful error handling.
 - **Verify before done.** Run relevant tests, type checks, linters, builds, logs, or manual checks. Compare before/after behavior when useful.
 - **Report honestly.** Summarize what changed, what was verified, and any remaining risk or skipped checks.
+- **Notes, data and lessons.** Follow `~/.claude/rules/workflow.md`: where task notes, sensitive data and secrets go, and how lessons are kept.
+- **Writing for people.** Before posting a PR description, review reply, or message, run it through the `plain-writing` skill.
 
 ## Engineering Standards
 
