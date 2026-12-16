@@ -30,8 +30,8 @@
   errors and responses.
 - **Tests:** Add or update tests when behaviour changes or a bug is fixed.
 - **Comments:** Only for behaviour that isn't obvious from the code.
-- **Git:** Commit only when asked. The one exception is task notes, as `workflow.md` says. Keep
-  commits small with clear messages.
+- **Git:** Make local commits when a piece of work is done. Never push without being asked.
+  Keep commits small with clear messages.
 - **No attribution:** No `Co-Authored-By` or AI attribution, and no mention of AI tools, agents
   or internal workflow in commits, PRs, docs or comments.
 - **External writes:** Never push to GitHub, post or update Jira, send messages, publish a page

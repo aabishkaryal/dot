@@ -11,11 +11,11 @@ a short lowercase name agreed with the user (e.g. `login-timeout`).
 | Notes, findings, drafts, scripts and output for a task | `~/tasks/<project>/<task>/` |
 | Lessons | `~/tasks/lessons.md` (any project), `~/tasks/<project>/lessons.md` |
 | Sensitive data: customer, patient or personal records, prod exports and dumps, vendor files, query results with per-person rows | `~/.sensitive/<project>/<task>/` |
-| Secrets a shell function or command reads: tokens, passwords | The Keychain: `secret-set <name>`, read with `$(secret <name>)` inside the function |
-| Secrets that must be files: `.env` files, keys, certificates | `~/.secrets/<project>/` |
+| Secrets: tokens, passwords, logins | The Keychain first: `secret-set <name>`, read with `$(secret <name>)` inside the function |
+| Secrets a tool needs as a real file: `.env` files, keys, certificates | `~/.secrets/<project>/` |
 
-- If `~/tasks/<project>/README.md` exists, it overrides these places for that project. Read
-  it first.
+- If `~/tasks/<project>/README.md` exists, read it first. It holds standing facts about the
+  project (deploys, domains, where keys live) and can override these places.
 - Lessons and corrections go in the lessons files above, not in an agent's own memory store,
   so every agent sees them.
 - Don't scatter task files in `/tmp`, the repo root or `~/Downloads`.
@@ -52,9 +52,8 @@ not at the end. It is working state for the next session, not a log: revise in p
 - **Next**: the exact next steps, so a new session can start on step one.
 
 If the task folder is in a git repo that holds only notes (no project code), commit that
-task's folder after each update with a message saying what changed. This is the only case
-where committing without being asked is expected. Never push or rewrite history there, and
-never commit notes into a project's code repo.
+task's folder after each update with a message saying what changed. Never push or rewrite
+history there, and never commit notes into a project's code repo.
 
 ## Lessons
 
