@@ -1,7 +1,7 @@
 # Setting up a new Mac
 
 Steps to rebuild this setup on a fresh Mac. They're written to be followed by hand or handed to an
-agent. Every step is safe to repeat.
+agent. Running a step twice does no harm.
 
 ## 1. Homebrew and base tools
 
@@ -65,8 +65,7 @@ cp ~/repos/dot/.zshenv.local.template ~/.zshenv.local
 touch ~/.zshrc.local ~/.ssh/config.local && chmod 600 ~/.ssh/config.local
 ```
 
-- Secrets go in the Keychain (`secret-set <name>`) and are read with `$(secret <name>)` inside the
-  function that needs them, never exported at startup.
+- Secrets: see the table in `.claude/rules/workflow.md`. Never export them at startup.
 - Personal SSH hosts go in `~/.ssh/config.local`.
 - `z` pins (`zpin name dir`) are saved to `~/.config/zsh/pins.zsh`.
 
